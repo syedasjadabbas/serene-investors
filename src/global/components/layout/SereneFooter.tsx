@@ -1,7 +1,6 @@
-import Link from 'next/link'
 import { MessageCircle, Phone } from 'lucide-react'
 import { contact } from '@/global/data/serene'
-import { legalLinks, menuGroups } from '@/global/data/navigation'
+import { groupFooter } from '@/global/data/groupNav'
 import { footerIntro, site } from '@/global/data/site'
 import { SereneLogo } from './Navbar'
 
@@ -46,15 +45,16 @@ export function SereneFooter() {
         </ul>
 
         <nav aria-label="Footer" className="grid grid-cols-2 gap-8 py-12 md:grid-cols-5">
-          {menuGroups.map((group) => (
+          {/* The client's footer columns, the same as the group site. Group paths, so plain links. */}
+          {groupFooter.columns.map((group) => (
             <div key={group.title}>
               <p className="text-sm font-semibold text-white">{group.title}</p>
               <ul className="mt-4 flex flex-col gap-2.5">
                 {group.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="text-sm text-white/60 transition-colors hover:text-white">
+                    <a href={link.href} className="text-sm text-white/60 transition-colors hover:text-white">
                       {link.label}
-                    </Link>
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -63,11 +63,11 @@ export function SereneFooter() {
           <div>
             <p className="text-sm font-semibold text-white">Legal</p>
             <ul className="mt-4 flex flex-col gap-2.5">
-              {legalLinks.map((link) => (
+              {groupFooter.legal.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-white/60 transition-colors hover:text-white">
+                  <a href={link.href} className="text-sm text-white/60 transition-colors hover:text-white">
                     {link.label}
-                  </Link>
+                  </a>
                 </li>
               ))}
               <li>

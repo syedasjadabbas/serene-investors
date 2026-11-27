@@ -28,7 +28,7 @@ export function GetStartedPage() {
         highlight="enquiry"
         body={getStartedIntro.body}
         aside={
-          <PillLink href="/how-it-works" variant="outline">
+          <PillLink href="/invest/how-it-works" variant="outline">
             How it works
           </PillLink>
         }

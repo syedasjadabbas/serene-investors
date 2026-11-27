@@ -43,7 +43,8 @@ export function AppShellClient({ children }: Props) {
           footer, and (except account screens) ends with the newsletter card. */}
       <main id="main" tabIndex={-1} className="relative z-[1] -mb-10 w-full max-w-full flex-1 overflow-x-clip rounded-b-[40px] bg-sx-paper">
         <div className={cn(!isHome && 'pt-24')}>{children}</div>
-        {!NO_NEWSLETTER.some((path) => pathname.startsWith(path)) && <NewsletterCard />}
+        {/* The Investing page (home) ends with the plan's price-list form, as the client's Hub page draws it. */}
+        {!isHome && !NO_NEWSLETTER.some((path) => pathname.startsWith(path)) && <NewsletterCard />}
       </main>
       <SereneFooter />
     </div>

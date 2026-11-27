@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import Link from 'next/link'
 import { Building2, ChevronDown, LogIn, MessageCircle, User, UserPlus } from 'lucide-react'
-import { menuGroups } from '@/global/data/navigation'
+import { groupHeader, groupMenu } from '@/global/data/groupNav'
 import { contact } from '@/global/data/serene'
 import { useAuth } from '@/global/stores/auth'
 import { useLenisControl } from '@/global/providers/LenisProvider'
@@ -13,12 +13,15 @@ import { UserProfileDropdown } from './UserProfileDropdown'
 
 type LogoTone = 'dark' | 'light'
 
-/** `className` sets the size and position; it defaults to 20px. */
+/**
+ * `className` sets the size and position; it defaults to 20px. Like the group header's mark, it leads to the
+ * group home page, so it is a plain link (next/link would prefix this app's base path).
+ */
 export function SereneLogo({ tone = 'dark', className = 'text-[20px]' }: { tone?: LogoTone; className?: string }) {
   return (
-    <Link
-      href="/"
-      aria-label="Serene Investors home"
+    <a
+      href={groupHeader.home}
+      aria-label="Serene Heights Group home"
       className={cn(
         'inline-flex select-none items-center whitespace-nowrap font-heading font-extrabold uppercase leading-none tracking-[-0.03em]',
         className,
@@ -26,7 +29,7 @@ export function SereneLogo({ tone = 'dark', className = 'text-[20px]' }: { tone?
     >
       <span className={tone === 'dark' ? 'text-sx-ink' : 'text-white'}>SERENE</span>
       <span className={cn('ml-1.5', tone === 'dark' ? 'text-sx-brand' : 'text-sx-mint')}>INVESTORS</span>
-    </Link>
+    </a>
   )
 }
 
@@ -155,14 +158,14 @@ function GuestQuickMenu({ tone = 'dark', onNavigate }: { tone?: LogoTone; onNavi
 
         <ul className="flex flex-col gap-0.5">
           <li>
-            <Link
-              href="/properties"
+            <a
+              href="/projects"
               onClick={close}
               className="flex items-center gap-3 rounded-[12px] px-3 py-2.5 text-sm font-medium text-sx-ink/80 transition-colors hover:bg-sx-paper hover:text-sx-ink"
             >
               <Building2 size={16} aria-hidden="true" className="text-sx-ink/50" />
               Projects
-            </Link>
+            </a>
           </li>
           <li>
             <a
@@ -302,25 +305,27 @@ export function Navbar({ overlay = false }: Props) {
           aria-label="Site menu"
           className="fixed inset-0 z-[999] overflow-y-auto bg-sx-ink px-4 pb-10 pt-28 text-white sm:px-8 sm:pt-32"
         >
+          {/* The client's investing menu, the same as the group header: each heading opens its own page. */}
           <div className="sx-menu-in mx-auto grid max-w-[1400px] gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            {menuGroups.map((group) => (
-              <div key={group.title}>
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/60">{group.title}</p>
+            {groupMenu.filter((item) => item.items).map((group) => (
+              <div key={group.label}>
+                <a
+                  href={group.href}
+                  onClick={close}
+                  className="text-xs font-semibold uppercase tracking-[0.14em] text-white/60 transition-colors hover:text-sx-mint"
+                >
+                  {group.label}
+                </a>
                 <ul className="mt-4 flex flex-col gap-1">
-                  {group.links.map((link) => (
+                  {group.items!.map((link) => (
                     <li key={link.href}>
-                      <Link
+                      <a
                         href={link.href}
                         onClick={close}
                         className="group flex items-center gap-3 py-1.5 font-heading text-2xl font-semibold tracking-[-0.02em] text-white/90 transition-colors hover:text-sx-mint sm:text-3xl"
                       >
                         {link.label}
-                        {link.badge && (
-                          <span className="rounded-full bg-sx-mint px-2 py-0.5 font-sans text-[11px] font-bold tracking-normal text-sx-ink">
-                            {link.badge}
-                          </span>
-                        )}
-                      </Link>
+                      </a>
                     </li>
                   ))}
                 </ul>
@@ -328,7 +333,38 @@ export function Navbar({ overlay = false }: Props) {
             ))}
           </div>
 
+          <ul className="mx-auto mt-10 flex max-w-[1400px] flex-wrap gap-x-8 gap-y-2">
+            {groupMenu.filter((item) => !item.items).map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  onClick={close}
+                  className="font-heading text-2xl font-semibold tracking-[-0.02em] text-white/90 transition-colors hover:text-sx-mint sm:text-3xl"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a
+                href={groupHeader.cross.href}
+                onClick={close}
+                className="font-heading text-2xl font-semibold tracking-[-0.02em] text-white/90 underline decoration-white/30 underline-offset-8 transition-colors hover:text-sx-mint sm:text-3xl"
+              >
+                {groupHeader.cross.label}
+              </a>
+            </li>
+          </ul>
+
           <div className="mx-auto mt-12 flex max-w-[1400px] flex-wrap gap-3 border-t border-white/10 pt-8">
+            <a
+              href={groupHeader.cta.href}
+              onClick={close}
+              className="group flex items-center gap-4 rounded-full bg-white py-1.5 pl-6 pr-1.5 font-semibold text-sx-ink hover:bg-sx-mint"
+            >
+              {groupHeader.cta.label}
+              <ArrowCircle tone="dark" size="sm" />
+            </a>
             {isLoaded && isAuthenticated ? (
               <>
                 <Link

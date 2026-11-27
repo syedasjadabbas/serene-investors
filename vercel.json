@@ -14,13 +14,13 @@
       ]
     },
     {
-      "source": "/serene-investors/images/(.*)",
+      "source": "/invest/images/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]
     },
     {
-      "source": "/serene-investors/videos/(.*)",
+      "source": "/invest/videos/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]

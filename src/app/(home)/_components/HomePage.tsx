@@ -1,36 +1,27 @@
-import { site } from '@/global/data/site'
 import { usePageMeta } from '@/global/hooks/usePageMeta'
-import { EcosystemCarousel } from './EcosystemCarousel'
 import { HomeCanvas } from './HomeCanvas'
-import { HomeFaq } from './HomeFaq'
-import { HomeHero } from './HomeHero'
-import { IntroSplit } from './IntroSplit'
-import { MissionQuote } from './MissionQuote'
-import { ProductCards } from './ProductCards'
-import { LocationsMarquee, StatsGrid } from './StatsGrid'
-import { StoryCards } from './StoryCards'
+import { AskPrice, CheckBand, HubHero, HubQuestions, KeyFacts, StartHere } from './HubSections'
+import { hub } from '../_lib/hub'
 
+/** /invest: the client's Hub page ("Investing with Serene Heights"), in Serene Investors' design. */
 export function HomePage() {
-  usePageMeta(site.name, site.disclaimer)
+  usePageMeta(`${hub.title} · Serene Heights Group`, hub.intro)
 
   return (
     <HomeCanvas
       dark={
         <>
-          <HomeHero />
-          <IntroSplit />
-          <ProductCards />
-          <EcosystemCarousel />
+          <HubHero />
+          <StartHere />
         </>
       }
       light={
         <>
-          {/* The background fades from dark to paper as this section reaches mid-screen. */}
-          <MissionQuote />
-          <StatsGrid />
-          <LocationsMarquee />
-          <StoryCards />
-          <HomeFaq />
+          {/* The background fades from dark to paper as Key facts reaches mid-screen. */}
+          <KeyFacts />
+          <CheckBand />
+          <HubQuestions />
+          <AskPrice />
         </>
       }
     />
