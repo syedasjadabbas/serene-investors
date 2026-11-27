@@ -126,6 +126,22 @@ What follows from that:
 - **Sign-in:** OTP sign-in emails need `RESEND_API_KEY` (see `.env.example`). Turn the demo codes off before
   launch with `OTP_DEMO_CODES=` (empty).
 
+## Deploying (Vercel)
+
+1. The Vercel project `serene-investors` builds this repo (Root Directory `.`, framework Next.js). Every push to
+   `main` deploys it.
+2. Environment variables (see `.env.example`):
+   - `RESEND_API_KEY` and `MAIL_FROM`: needed for real sign-in emails.
+   - `OTP_DEMO_CODES`: set it to an empty value in production. Otherwise the demo codes `123456` and `000000`
+     sign anyone in.
+   - Leave `NEXT_PUBLIC_BASE_PATH` unset, so the app runs at `/invest`.
+3. The group site's Vercel project points `INVESTORS_ORIGIN` at this deployment's address, e.g.
+   `https://serene-investors.vercel.app`.
+4. When the base path or the pages under `/invest` change, deploy this app first and the group site second.
+   Otherwise, for a few minutes the group site sends `/invest` to an address this app doesn't serve yet.
+
+Live: **https://serene-heights-group.vercel.app/invest**. This app's own address only redirects to `/invest`.
+
 ## Docs
 
 - `PRODUCT.md` - who it is for and what it claims
